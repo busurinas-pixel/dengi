@@ -79,8 +79,10 @@ async function request(){
  }finally{clearTimeout(t);busy=false}
 }
 $('gate').onsubmit=e=>{e.preventDefault();code=$('pin').value.trim();request()}
-$('refresh').onclick=request;$('exit').onclick=reset
+$('refresh').onclick=request;$('exit').onclick=()=>{history.replaceState(null,'',location.pathname);reset()}
 setInterval(()=>{if(!document.hidden)request()},30000)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)request()})
 window.addEventListener('pagehide',reset)
+/* личная ссылка входа: код в адресе после #, на сервер адрес с ним не уходит */
+if(/^#k=[a-z0-9-]{16,}$/.test(location.hash)){code=location.hash.slice(3);request()}
 })();</script></body></html>
